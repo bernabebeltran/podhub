@@ -120,6 +120,41 @@ section{padding:44px 0;scroll-margin-top:64px}
 .price b{font-size:18px}
 .price small{display:block;color:var(--muted);font-size:12px}
 
+/* sabores agotados */
+.fl.out{opacity:1;text-decoration:none;cursor:not-allowed;color:var(--muted);background:#0d0d13}
+.fl.out s{opacity:.55}
+.fl .ag{margin-left:6px;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#fff;background:#f43f5e;padding:1px 6px;border-radius:6px;vertical-align:1px}
+.card.promo{border-color:#14B8A6;box-shadow:0 0 0 1px #14B8A6 inset}
+.pic .duo{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;gap:4%;padding:46px 18px 14px}
+.pic .duo img{position:static;width:46%;height:100%;padding:0;object-fit:contain}
+.pic .plus{position:absolute;z-index:2;left:50%;top:56%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:var(--grad);color:#0D1117;font-weight:700;font-size:22px;display:grid;place-items:center}
+.old{color:var(--muted);font-size:13px;text-decoration:line-through;margin-left:6px;font-weight:400}
+
+/* carrusel de modelos */
+.carru{position:relative;padding:22px 0 6px}
+.carru-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 max(16px,calc(50vw - 524px));scroll-padding:0 max(16px,calc(50vw - 524px))}
+.carru-track::-webkit-scrollbar{display:none}
+.slide{flex:none;width:min(520px,86vw);scroll-snap-align:start;display:grid;grid-template-columns:42% 1fr;gap:4px;background:linear-gradient(135deg,#151b23,#10161d);border:1px solid var(--line);border-radius:22px;overflow:hidden;cursor:pointer;text-align:left;color:var(--text);font:inherit;padding:0}
+.slide.promo{border-color:#14B8A6}
+.slide .sp{position:relative;background:#11161d;min-height:190px;display:flex;align-items:center;justify-content:center;gap:2px;padding:12px}
+.slide .sp img{max-height:170px;width:auto;max-width:100%;object-fit:contain}
+.slide .sp.duo img{max-width:48%}
+.slide .si{padding:16px 16px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.slide .sm{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);font-weight:700}
+.slide .sn{font-size:18px;font-weight:700;line-height:1.15}
+.slide .spr{font-size:20px;font-weight:700}
+.slide .sf{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
+.slide .sf span{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:7px;padding:2px 6px}
+.slide .sv{margin-top:auto;font-size:13px;font-weight:700;color:var(--cyan)}
+.slide .tag{position:absolute;top:10px;left:10px;font-size:11px;font-weight:700;background:var(--grad);color:#0D1117;padding:3px 9px;border-radius:999px}
+.slide.soldout .sp img{filter:grayscale(.85) brightness(.7)}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:12px}
+.dots button{width:8px;height:8px;border-radius:99px;border:0;background:#ffffff30;cursor:pointer;padding:0;transition:width .2s}
+.dots button.on{width:22px;background:var(--cyan)}
+.card.flash{animation:flash 1.4s ease}
+@keyframes flash{30%{border-color:#5EEAD4;box-shadow:0 0 0 3px #5EEAD455}}
+@media(max-width:480px){.slide{grid-template-columns:40% 1fr}.slide .sp{min-height:170px}.slide .sp img{max-height:150px}.slide .sn{font-size:16px}}
+
 /* info cards */
 .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
 .box{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
@@ -185,6 +220,8 @@ body.has-cart .fab{display:none}
 </header>
 
 <main>
+  <div class="carru" id="carru" aria-label="Modelos disponibles"><div class="carru-track" id="carru-track"></div><div class="dots" id="dots"></div></div>
+
   <div class="hero wrap">
     <img class="hero-logo fade" src="img/logo-podhub.png" alt="Pod Hub">
     <h1>Pods en <span class="grad-text">Corrientes</span></h1>
@@ -204,7 +241,7 @@ body.has-cart .fab{display:none}
       <div id="filters-top"></div>
       <div class="filters-bar" id="filters-bar"><div class="filters" id="filters"></div></div>
       <div class="grid" id="grid"></div>
-      <noscript><p class="sec-sub">Para ver el catálogo abrí este link en Chrome o Safari. También podés pedir directo por WhatsApp al 3794 320850.</p></noscript>
+      <noscript><p class="sec-sub">Para ver el catálogo abrí este link en Chrome o Safari. También podés pedir directo por WhatsApp al 3795 089434.</p></noscript>
     </div>
   </section>
 
@@ -278,61 +315,71 @@ const CONFIG = {
   whatsapp: "5493795089434",
   // Link de invitación del grupo (chat.whatsapp.com/...). Si queda vacío, el botón pide por WhatsApp que los sumen.
   grupo: "",
+  // Stock en vivo: lee de la app de ventas qué gustos hay (solo nombre, precio y si hay o no).
+  // Si no responde, se muestra la lista de abajo tal cual.
+  stock: { url: "https://vuqwvxhagxscnuvxviup.supabase.co", clave: "sb_publishable_E_7fMnqdBfq_wn_rEv4ssg_vjPuU7ss" },
 };
 
 /* PRODUCTOS
    - precio: "" muestra "Consultar". Para poner precio: precio: "$23.000"
    - img: "" usa el dibujo. Para foto real: guardala en la carpeta img y poné img: "img/nombre.jpg"
    - Para marcar un sabor sin stock, agregale " (agotado)" al final. Ej: "Black Mint (agotado)"
-   - color: tono del dibujo del pod */
+   - color: tono del dibujo del pod
+   - app: [marca, modelo] como está en la app de ventas: de ahí sale solo qué gustos están agotados y el precio */
 const PRODUCTOS = [
   {
-    marca: "ELF BAR", modelo: "ICE KING 40K", puffs: "40.000 puffs",
+    marca: "PROMO", modelo: "ECO III · BATERÍA + CARTUCHO", app: ["Life Pod", "Eco III Cartucho"], requiere: ["Life Pod", "Eco III Batería", ""], promo: true, antes: "$35.000",
+    puffs: "Combo", flab: "Elegí el gusto del cartucho", feats: ["1 batería + 1 cartucho", "Ahorrás $2.000"], color: ["#14b8a6", "#5eead4"], precio: "$33.000",
+    img: "img/lifepod-eco3-bateria.webp", img2: "img/lifepod-eco3-cartucho.webp",
+    sabores: ["Green Apple Ice", "Green Grape Ice", "Mango Ice", "Mango Melon", "Miami Mint", "Passion Fruit Ice", "Strawberry Bubblegum", "Strawberry Kiwi", "Triple Berry Halls", "Watermelon Bubblegum"],
+  },
+  {
+    marca: "ELF BAR", modelo: "ICE KING 40K", app: ["Elf Bar", "Ice King 40K"], puffs: "40.000 puffs",
     feats: ["Nivel de hielo regulable", "Pantalla", "Recargable"], color: ["#a855f7", "#22d3ee"], precio: "$27.000", img: "img/elfbar-ice-king.webp",
     sabores: ["Baja Splash", "Blue Razz Ice", "Bubbaloo Tutti Frutti", "Cranberry Pineapple Juice", "Peach", "Sour Apple Ice", "Strawberry Ice", "Strawberry Watermelon", "Watermelon Ice"],
   },
   {
-    marca: "IGNITE", modelo: "V-MIX 40K", puffs: "40.000 puffs",
+    marca: "IGNITE", modelo: "V-MIX 40K", app: ["Ignite", "V-Mix 40K"], puffs: "40.000 puffs",
     feats: ["2 sabores en 1", "Recargable"], color: ["#f43f5e", "#22d3ee"], precio: "$27.000", img: "img/ignite-vmix.webp",
     sabores: ["Banana Cherry / Grape Ice", "Blueberry / Strawberry", "Cherry / Grape", "Raspberry Ice / Watermelon Ice", "Strawberry Kiwi Ice / Grape Kiwi Ice", "Strawberry Lemon Ice / Grape Ice", "Triple Berry Ice / Grape Ice", "Watermelon Ice / Grape Ice"],
   },
   {
-    marca: "IGNITE", modelo: "ICE 40K", puffs: "40.000 puffs",
+    marca: "IGNITE", modelo: "ICE 40K", app: ["Ignite", "Ice 40K"], puffs: "40.000 puffs",
     feats: ["Recargable"], color: ["#ef4444", "#f59e0b"], precio: "$26.000", img: "img/ignite-ice-40k.webp",
     sabores: ["Blue Razz Lemon", "Sakura Grape", "Strawberry Ice", "Strawberry Kiwi", "Strawberry Watermelon", "Watermelon"],
   },
   {
-    marca: "EBCREATE", modelo: "BC PRO 40K", puffs: "40.000 puffs",
+    marca: "EBCREATE", modelo: "BC PRO 40K", app: ["EBCreate", "BC Pro 40K"], puffs: "40.000 puffs",
     feats: ["Pantalla", "Modo turbo", "Recargable"], color: ["#f43f5e", "#a855f7"], precio: "$18.000", img: "img/ebcreate-bc-pro.webp",
     sabores: ["Aurora Berries", "Black Mint", "Blue Razz Ice", "Golden Berry", "Grape Twist", "Pink Lemonade", "Sour Fcking Fab", "Strawberry Kiwi", "Strawberry Raspberry Frost", "Triple Berry", "Watermelon Ice", "Watermelon Peach Frost"],
   },
   {
-    marca: "LIFE POD", modelo: "THE ONE 40K · CARBON BLACK", puffs: "40.000 puffs",
+    marca: "LIFE POD", modelo: "THE ONE 40K · CARBON BLACK", app: ["Life Pod", "The One 40K"], puffs: "40.000 puffs",
     feats: ["Control de ice y potencia", "Pantalla"], color: ["#1f2937", "#a855f7"], precio: "$25.000", img: "img/lifepod-the-one.webp",
     sabores: ["Blackberry Halls", "Blue Razz Bubblegum", "Blueberry Halls", "Cherry Bubblegum", "Cherry Watermelon", "Grape Ice", "Love 66", "Triple Berry Halls", "Watermelon Bubblegum"],
   },
   {
-    marca: "LIFE POD", modelo: "ECO III · CARTUCHOS", puffs: "Cartucho",
+    marca: "LIFE POD", modelo: "ECO III · CARTUCHOS", app: ["Life Pod", "Eco III Cartucho"], puffs: "Cartucho",
     feats: ["Para batería Eco III"], color: ["#14b8a6", "#a855f7"], precio: "$20.000", img: "img/lifepod-eco3-cartucho.webp",
     sabores: ["Green Apple Ice", "Green Grape Ice", "Mango Ice", "Mango Melon", "Miami Mint", "Passion Fruit Ice", "Strawberry Bubblegum", "Strawberry Kiwi", "Triple Berry Halls", "Watermelon Bubblegum"],
   },
   {
-    marca: "LIFE POD", modelo: "ECO III · BATERÍA", puffs: "Batería",
-    feats: ["Recargable", "Usa cartuchos Eco III"], color: ["#1f2937", "#14b8a6"], precio: "$13.000", img: "img/lifepod-eco3-bateria.webp",
+    marca: "LIFE POD", modelo: "ECO III · BATERÍA", app: ["Life Pod", "Eco III Batería", ""], puffs: "Batería",
+    feats: ["Recargable", "Usa cartuchos Eco III"], color: ["#1f2937", "#14b8a6"], precio: "$15.000", img: "img/lifepod-eco3-bateria.webp",
     sabores: ["Batería Eco III"],
   },
   {
-    marca: "BLACK SHEEP", modelo: "CYBER TANK PRO 55K", puffs: "55.000 puffs",
+    marca: "BLACK SHEEP", modelo: "CYBER TANK PRO 55K", app: ["Black Sheep", "CTP 55K"], puffs: "55.000 puffs",
     feats: ["Doble mesh", "Pantalla", "Recargable"], color: ["#22d3ee", "#f43f5e"], precio: "$26.000", img: "img/black-sheep-ctp.webp",
     sabores: ["Aloe Grape", "Blue Razz Ice", "Blueberry Watermelon", "Miami Mint", "Mixed Berry", "White Grape Ice"],
   },
   {
-    marca: "ELF BAR", modelo: "BC 15K", puffs: "15.000 puffs",
+    marca: "ELF BAR", modelo: "BC 15K", app: ["Elf Bar", "BC 15K"], puffs: "15.000 puffs",
     feats: ["Indicador de batería", "Recargable"], color: ["#f472b6", "#a855f7"], precio: "$15.000", img: "img/elfbar-bc15000.webp",
     sabores: ["Blue Razz Ice"],
   },
   {
-    marca: "NIKBAR", modelo: "10.000 PUFFS", puffs: "10.000 puffs",
+    marca: "NIKBAR", modelo: "10.000 PUFFS", app: ["Nikbar", "10.000 puffs"], puffs: "10.000 puffs",
     feats: ["Recargable"], color: ["#22d3ee", "#22c55e"], precio: "$15.000", img: "img/nikbar-10000.webp",
     sabores: ["Blueberry Ice", "Strawberry Ice", "Strawberry Kiwi", "Watermelon Ice"],
   },
@@ -365,32 +412,116 @@ function esperarImagen(img) {
   img.addEventListener("error", () => img.classList.add("ready"), { once: true });
 }
 
+const agotado = (s) => /\(agotado\)/i.test(s);
+const limpio = (s) => s.replace(/\s*\(agotado\)/i, "");
+const ordenSabores = (p) => [...p.sabores.filter((s) => !agotado(s)), ...p.sabores.filter(agotado)];
+const elegidos = new Set();
+
+/* ---------- stock en vivo desde la app de ventas ---------- */
+const clave = (...x) => x.map((s) => String(s).toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "")).join("|");
+async function stockEnVivo() {
+  const { url, clave: k } = CONFIG.stock || {};
+  if (!url) return;
+  const ctl = new AbortController(); setTimeout(() => ctl.abort(), 8000);
+  const r = await fetch(url + "/rest/v1/rpc/f_catalogo", { method: "POST", headers: { apikey: k, "Content-Type": "application/json" }, body: "{}", signal: ctl.signal });
+  if (!r.ok) throw new Error("stock " + r.status);
+  const filas = await r.json();
+  if (!Array.isArray(filas) || !filas.length) return;
+  const hay = new Map(), precioModelo = new Map();
+  for (const f of filas) {
+    const k1 = clave(f.marca, f.modelo, f.sabor);
+    hay.set(k1, hay.get(k1) || f.hay);
+    const km = clave(f.marca, f.modelo), pr = Number(f.precio) || 0;
+    if (f.hay && pr > (precioModelo.get(km) || 0)) precioModelo.set(km, pr);
+  }
+  const hayDe = (app, sabor) => hay.get(clave(app[0], app[1], app.length > 2 ? app[2] : sabor));
+  for (const p of PRODUCTOS) {
+    if (!p.app) continue;
+    const req = p.requiere ? hayDe(p.requiere) : true;
+    p.sabores = p.sabores.map((s) => {
+      const h = hayDe(p.app, limpio(s));
+      if (h === undefined) return s; // no está en la app con ese nombre: queda como está escrito acá
+      return limpio(s) + (h && req !== false ? "" : " (agotado)");
+    });
+    const pr = precioModelo.get(clave(p.app[0], p.app[1]));
+    if (pr && !p.promo) p.precio = aPrecio(pr);
+  }
+  render();
+}
+
+/* ---------- carrusel de modelos ---------- */
+const track = document.getElementById("carru-track"), dots = document.getElementById("dots");
+let carruTimer = null, carruPausa = false;
+function carrusel() {
+  track.innerHTML = PRODUCTOS.map((p, i) => {
+    const disp = p.sabores.filter((s) => !agotado(s)).map(limpio);
+    const muestra = disp.slice(0, 5);
+    const img = p.img2 ? `<img src="${esc(p.img)}" alt=""><img src="${esc(p.img2)}" alt="">` : p.img ? `<img src="${esc(p.img)}" alt="">` : podSVG(p.color, "c" + i);
+    return `<button class="slide${p.promo ? " promo" : ""}${disp.length ? "" : " soldout"}" data-i="${i}" aria-label="Ver ${esc(p.marca + " " + p.modelo)}">
+      <div class="sp${p.img2 ? " duo" : ""}">${img}${p.promo ? '<span class="tag">PROMO</span>' : ""}</div>
+      <div class="si"><div class="sm">${esc(p.marca)}</div><div class="sn">${esc(p.modelo)}</div>
+        <div class="spr">${disp.length ? (p.precio ? esc(p.precio) : "Consultar") : "Sin stock"}${disp.length && p.antes ? `<span class="old">${esc(p.antes)}</span>` : ""}</div>
+        <div class="sf">${muestra.map((s) => `<span>${esc(s)}</span>`).join("")}${disp.length > muestra.length ? `<span>+${disp.length - muestra.length} más</span>` : ""}</div>
+        <div class="sv">${p.sabores.length > 1 ? `Ver los ${disp.length} sabores ›` : "Ver ›"}</div></div></button>`;
+  }).join("");
+  dots.innerHTML = PRODUCTOS.map((_, i) => `<button aria-label="Modelo ${i + 1}" data-d="${i}"></button>`).join("");
+  marcarDot();
+}
+const slideW = () => (track.firstElementChild?.offsetWidth || 1) + 14;
+const actual = () => Math.round(track.scrollLeft / slideW());
+function marcarDot() { const a = actual(); dots.querySelectorAll("button").forEach((b, i) => b.classList.toggle("on", i === a)); }
+const irSlide = (i) => track.scrollTo({ left: i * slideW(), behavior: "smooth" });
+track.addEventListener("scroll", () => requestAnimationFrame(marcarDot), { passive: true });
+dots.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) irSlide(Number(b.dataset.d)); });
+track.addEventListener("click", (e) => {
+  const s = e.target.closest(".slide"); if (!s) return;
+  const card = document.getElementById("m" + s.dataset.i);
+  filters.querySelector('.chip[data-m="Todos"]')?.click();
+  window.scrollTo({ top: card.getBoundingClientRect().top + window.scrollY - 64 - document.getElementById("filters-bar").offsetHeight - 10, behavior: "smooth" });
+  card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash");
+});
+["pointerdown", "touchstart", "mouseenter"].forEach((ev) => track.addEventListener(ev, () => (carruPausa = true), { passive: true }));
+["mouseleave"].forEach((ev) => track.addEventListener(ev, () => (carruPausa = false)));
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) carruTimer = setInterval(() => {
+  if (carruPausa || document.hidden) return;
+  const n = PRODUCTOS.length, a = actual(), fin = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+  irSlide(fin ? 0 : (a + 1) % n);
+}, 3500);
+
 const grid = document.getElementById("grid");
 const filters = document.getElementById("filters");
 const cart = document.getElementById("cart");
 
 function render() {
   grid.innerHTML = PRODUCTOS.map((p, i) => {
-      const sabores = p.sabores.map((s) => {
-        const out = /\(agotado\)/i.test(s);
-        const name = s.replace(/\s*\(agotado\)/i, "");
-        return `<button class="fl${out ? " out" : ""}" ${out ? "disabled" : ""} aria-pressed="false" data-f="${esc(name)}">${esc(name)}</button>`;
+      const sabores = ordenSabores(p).map((s) => {
+        const out = agotado(s);
+        const name = limpio(s);
+        return out ? `<button class="fl out" disabled aria-pressed="false" data-f="${esc(name)}"><s>${esc(name)}</s><span class="ag">Agotado</span></button>`
+          : `<button class="fl" aria-pressed="false" data-f="${esc(name)}">${esc(name)}</button>`;
       }).join("");
       const disp = p.sabores.filter((s) => !/\(agotado\)/i.test(s)).length;
       const tag = disp === 0 ? "Sin stock" : disp > 1 ? `${disp} sabores` : "";
-      return `<article class="card${disp === 0 ? " soldout" : ""}" data-i="${i}" data-m="${esc(p.marca)}">
-        <div class="pic">${p.img ? `<img class="fade" src="${esc(p.img)}" alt="${esc(p.marca + " " + p.modelo)}" loading="lazy">` : podSVG(p.color, i)}
+      return `<article class="card${disp === 0 ? " soldout" : ""}${p.promo ? " promo" : ""}" data-i="${i}" data-m="${esc(p.marca)}" id="m${i}">
+        <div class="pic">${p.img2 ? `<div class="duo"><img class="fade" src="${esc(p.img)}" alt="Batería" loading="lazy"><img class="fade" src="${esc(p.img2)}" alt="Cartucho" loading="lazy"></div><span class="plus">+</span>` : p.img ? `<img class="fade" src="${esc(p.img)}" alt="${esc(p.marca + " " + p.modelo)}" loading="lazy">` : podSVG(p.color, i)}
           <span class="badge">${esc(p.puffs)}</span>${tag ? `<span class="badge alt">${tag}</span>` : ""}</div>
         <div class="body">
           <div><div class="brandname">${esc(p.marca)}</div><div class="name">${esc(p.modelo)}</div></div>
           <div class="feats">${p.feats.map((f) => `<span class="feat">${esc(f)}</span>`).join("")}</div>
-          <div><div class="flab">Sabores · elegí uno o varios</div><div class="flavors">${sabores}</div></div>
-          <div class="price"><div><small>Precio</small><b>${disp === 0 ? "Sin stock" : p.precio ? esc(p.precio) : "Consultar"}</b></div>
+          <div><div class="flab">${esc(p.flab || "Sabores · elegí uno o varios")}</div><div class="flavors">${sabores}</div></div>
+          <div class="price"><div><small>Precio</small><b>${disp === 0 ? "Sin stock" : p.precio ? esc(p.precio) : "Consultar"}${disp && p.antes ? `<span class="old">${esc(p.antes)}</span>` : ""}</b></div>
             <a class="btn btn-wa btn-sm buy" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24"><use href="#wa"/></svg>${disp === 0 ? "Avisarme" : p.precio ? "Pedir" : "Consultar"}</a></div>
         </div></article>`;
     }).join("");
   grid.querySelectorAll("img.fade").forEach(esperarImagen);
+  // si ya había gustos elegidos (se redibuja cuando llega el stock), se vuelven a marcar
+  grid.querySelectorAll(".card").forEach((card) => card.querySelectorAll(".fl:not(.out)").forEach((b) => {
+    if (elegidos.has(card.dataset.i + "|" + b.dataset.f)) { b.classList.add("sel"); b.setAttribute("aria-pressed", "true"); }
+  }));
+  const m = filters.querySelector(".chip.on")?.dataset.m;
+  if (m && m !== "Todos") grid.querySelectorAll(".card").forEach((card) => card.classList.toggle("hidden", card.dataset.m !== m));
   actualizar();
+  carrusel();
 }
 
 const aNumero = (precio) => Number(String(precio).replace(/\D/g, "")) || 0;
@@ -446,12 +577,15 @@ grid.addEventListener("click", (e) => {
   const b = e.target.closest(".fl");
   if (!b || b.disabled) return;
   b.classList.toggle("sel");
+  const k = b.closest(".card").dataset.i + "|" + b.dataset.f;
+  if (b.classList.contains("sel")) elegidos.add(k); else elegidos.delete(k);
   b.setAttribute("aria-pressed", b.classList.contains("sel"));
   actualizar();
 });
 
 document.getElementById("cart-clear").addEventListener("click", () => {
   grid.querySelectorAll(".fl.sel").forEach((b) => { b.classList.remove("sel"); b.setAttribute("aria-pressed", "false"); });
+  elegidos.clear();
   actualizar();
 });
 
@@ -480,6 +614,7 @@ document.querySelectorAll("[data-wa]").forEach((a) => (a.href = waLink(a.dataset
 document.getElementById("group-btn").href = CONFIG.grupo || waLink("Hola Pod Hub! Quiero que me sumen al grupo de clientes");
 
 render();
+stockEnVivo().catch((e) => console.warn("No se pudo leer el stock en vivo:", e.message));
 
 // aviso +18: arranca oculto y solo se muestra si el JS anda (así nunca traba la página).
 // Se recuerda en este dispositivo.
