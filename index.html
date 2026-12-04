@@ -702,7 +702,7 @@ document.querySelectorAll("[data-wa]").forEach((a) => (a.href = waLink(a.dataset
 document.getElementById("group-btn").href = CONFIG.grupo || waLink("Hola Pod Hub! Quiero que me sumen al grupo de clientes");
 
 /* ---------- puntos ---------- */
-let PREMIOS = [{ nombre: "Batería Eco III", puntos: 120 }, { nombre: "BC Pro 40K", puntos: 200 }, { nombre: "Cartucho Eco III", puntos: 300 }];
+let PREMIOS = [{ nombre: "Envío gratis", puntos: 75 }, { nombre: "Batería Eco III", puntos: 120 }, { nombre: "Cartucho Life Pod Eco III", puntos: 300 }, { nombre: "Life Pod The One 40K", puntos: 400 }, { nombre: "Ignite V-Mix 40K", puntos: 450 }];
 let misPuntos = null;
 const rpcPub = async (fn, body) => {
   const { url, clave: k } = CONFIG.stock;
