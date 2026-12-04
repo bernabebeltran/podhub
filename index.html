@@ -155,6 +155,23 @@ section{padding:44px 0;scroll-margin-top:64px}
 @keyframes flash{30%{border-color:#5EEAD4;box-shadow:0 0 0 3px #5EEAD455}}
 @media(max-width:480px){.slide{grid-template-columns:40% 1fr}.slide .sp{min-height:170px}.slide .sp img{max-height:150px}.slide .sn{font-size:16px}}
 
+/* video tips */
+.tips{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:28px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px}
+.phone{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000;border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.phone video{width:100%;height:100%;object-fit:cover;display:block}
+.phone .play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.55));border:0;cursor:pointer;color:#fff;font:inherit}
+.phone .play span{width:74px;height:74px;border-radius:50%;background:var(--grad);display:grid;place-items:center;box-shadow:0 8px 30px rgba(20,184,166,.5)}
+.phone .play svg{width:30px;height:30px;fill:#0D1117;margin-left:4px}
+.phone .play small{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:13px;font-weight:700;letter-spacing:1px}
+.tips h3{font-size:clamp(22px,3.4vw,28px);line-height:1.15;margin-bottom:10px}
+.tips p{color:var(--muted);margin-bottom:14px}
+.tips ul{list-style:none;display:grid;gap:10px;margin-bottom:18px}
+.tips li{display:flex;gap:10px;align-items:flex-start}
+.tips li b{color:var(--text)}
+.tips li .ico{width:30px;height:30px;border-radius:9px}
+.tips li .ico .i{width:16px;height:16px}
+@media(max-width:700px){.tips{grid-template-columns:1fr;padding:16px}.phone{max-width:300px;width:100%;margin:0 auto}}
+
 /* info cards */
 .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
 .box{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
@@ -214,7 +231,7 @@ body.has-cart .fab{display:none}
 <header>
   <div class="wrap">
     <a href="#" class="brand"><img src="img/icon.png" alt="">POD HUB</a>
-    <nav><a href="#catalogo">Catálogo</a><a href="#comprar">Cómo comprar</a><a href="#grupo">Grupo</a></nav>
+    <nav><a href="#catalogo">Catálogo</a><a href="#tips">Tips</a><a href="#comprar">Cómo comprar</a><a href="#grupo">Grupo</a></nav>
     <a class="btn btn-wa btn-sm" data-wa="Hola Pod Hub! Quiero hacer una consulta" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24"><use href="#wa"/></svg>Pedir</a>
   </div>
 </header>
@@ -242,6 +259,28 @@ body.has-cart .fab{display:none}
       <div class="filters-bar" id="filters-bar"><div class="filters" id="filters"></div></div>
       <div class="grid" id="grid"></div>
       <noscript><p class="sec-sub">Para ver el catálogo abrí este link en Chrome o Safari. También podés pedir directo por WhatsApp al 3795 089434.</p></noscript>
+    </div>
+  </section>
+
+  <section id="tips">
+    <div class="wrap">
+      <h2 class="sec-title">Tips Pod Hub</h2>
+      <p class="sec-sub">Videos cortos para que tu pod te dure más.</p>
+      <div class="tips">
+        <div class="phone">
+          <video id="tip-video" src="video/pitadas.mp4" poster="video/pitadas.jpg" playsinline preload="none"></video>
+          <button class="play" id="tip-play" aria-label="Ver el video"><span><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span><small>VER EL VIDEO · 52 s</small></button>
+        </div>
+        <div>
+          <h3>¿Tu pod de 40K te duró <span class="grad-text">la mitad</span>?</h3>
+          <p>No te salió fallado: lo estás pitando distinto. Los puffs de la caja se miden con pitadas cortas de laboratorio.</p>
+          <ul>
+            <li><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg></span><span><b>Pitadas cortas</b>, de 1 o 2 segundos. Una larga gasta como dos o tres.</span></li>
+            <li><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-gauge"/></svg></span><span><b>Modo normal</b>. El turbo calienta más y gasta más líquido.</span></li>
+          </ul>
+          <a class="btn btn-wa btn-sm" data-wa="Hola Pod Hub! Vi el video de las pitadas y quiero hacer una consulta" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24"><use href="#wa"/></svg>Consultanos</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -303,7 +342,7 @@ body.has-cart .fab{display:none}
 <a class="fab" data-wa="Hola Pod Hub! Quiero hacer una consulta" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><use href="#wa"/></svg></a>
 
 <!-- Íconos: Lucide (lucide.dev), licencia ISC -->
-<svg width="0" height="0" style="position:absolute"><symbol id="i-bike" viewBox="0 0 24 24"><circle cx="18.5" cy="17.5" r="3.5" /><circle cx="5.5" cy="17.5" r="3.5" /><circle cx="15" cy="5" r="1" /><path d="M12 17.5V14l-3-3 4-3 2 3h2" /></symbol><symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /><path d="M15 18H9" /><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /><circle cx="17" cy="18" r="2" /><circle cx="7" cy="18" r="2" /></symbol><symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /><path d="M12 22V12" /><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" /><path d="m7.5 4.27 9 5.15" /></symbol><symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></symbol><symbol id="i-credit-card" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2" /><line x1="2" x2="22" y1="10" y2="10" /></symbol><symbol id="wa" viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.3zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.8 17.8L.1 24l6.4-1.7a11.8 11.8 0 0 0 5.6 1.4A11.8 11.8 0 0 0 20.4 3.6z"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute"><symbol id="i-bike" viewBox="0 0 24 24"><circle cx="18.5" cy="17.5" r="3.5" /><circle cx="5.5" cy="17.5" r="3.5" /><circle cx="15" cy="5" r="1" /><path d="M12 17.5V14l-3-3 4-3 2 3h2" /></symbol><symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /><path d="M15 18H9" /><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /><circle cx="17" cy="18" r="2" /><circle cx="7" cy="18" r="2" /></symbol><symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /><path d="M12 22V12" /><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" /><path d="m7.5 4.27 9 5.15" /></symbol><symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></symbol><symbol id="i-credit-card" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2" /><line x1="2" x2="22" y1="10" y2="10" /></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></symbol><symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4" /><path d="M3.34 19a10 10 0 1 1 17.32 0" /></symbol><symbol id="wa" viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.3zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.8 17.8L.1 24l6.4-1.7a11.8 11.8 0 0 0 5.6 1.4A11.8 11.8 0 0 0 20.4 3.6z"/></symbol></svg>
 
 <script>
 /* =========================================================
@@ -612,6 +651,10 @@ document.querySelectorAll("img.fade").forEach(esperarImagen);
 document.querySelectorAll("[data-wa]").forEach((a) => (a.href = waLink(a.dataset.wa)));
 // sin link de grupo: el botón pide que lo sumen por WhatsApp
 document.getElementById("group-btn").href = CONFIG.grupo || waLink("Hola Pod Hub! Quiero que me sumen al grupo de clientes");
+
+// video de tips: se carga recién cuando lo tocan (no gasta datos si no lo ven)
+const tipV = document.getElementById("tip-video"), tipB = document.getElementById("tip-play");
+tipB.addEventListener("click", () => { tipV.controls = true; tipB.classList.add("hidden"); tipV.play(); });
 
 render();
 stockEnVivo().catch((e) => console.warn("No se pudo leer el stock en vivo:", e.message));
