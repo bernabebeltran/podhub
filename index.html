@@ -181,6 +181,7 @@ section{padding:44px 0;scroll-margin-top:64px}
 @media(max-width:700px){.pts{grid-template-columns:1fr}}
 
 /* video tips */
+.vp{padding:28px 0 8px}
 .tips{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:28px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px}
 .phone{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000;border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.5)}
 .phone video{width:100%;height:100%;object-fit:cover;display:block}
@@ -263,6 +264,27 @@ body.has-cart .fab{display:none}
 
 <main>
   <div class="carru" id="carru" aria-label="Modelos disponibles"><div class="carru-track" id="carru-track"></div><div class="dots" id="dots"></div></div>
+
+  <section id="video-puntos" class="vp">
+    <div class="wrap">
+      <div class="tips">
+        <div class="phone">
+          <video src="video/puntos.mp4" poster="video/puntos.jpg" playsinline preload="none"></video>
+          <button class="play" aria-label="Ver el video de los puntos"><span><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span><small>VER EL VIDEO · 72 s</small></button>
+        </div>
+        <div>
+          <h3>Cada compra te suma <span class="grad-text">puntos</span></h3>
+          <p>1 punto cada $1.000. Juntalos y canjealos por envío gratis, baterías, cartuchos y pods.</p>
+          <ul>
+            <li><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg></span><span><b>Pasanos tu celular</b> cuando comprás.</span></li>
+            <li><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-package"/></svg></span><span><b>Te llega el ticket</b> por WhatsApp con tus puntos y tu código.</span></li>
+            <li><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg></span><span><b>Mirá y canjeá</b> tus puntos acá en la sección Puntos.</span></li>
+          </ul>
+          <a class="btn btn-grad btn-sm" href="#puntos">Ver mis puntos</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <div class="hero wrap">
     <img class="hero-logo fade" src="img/logo-podhub.png" alt="Pod Hub">
@@ -771,8 +793,12 @@ async function iniciarPuntos() {
 }
 
 // video de tips: se carga recién cuando lo tocan (no gasta datos si no lo ven)
-const tipV = document.getElementById("tip-video"), tipB = document.getElementById("tip-play");
-tipB.addEventListener("click", () => { tipV.controls = true; tipB.classList.add("hidden"); tipV.play(); });
+document.querySelectorAll(".phone").forEach((ph) => {
+  const v = ph.querySelector("video"), b = ph.querySelector(".play");
+  if (!v || !b) return;
+  b.addEventListener("click", () => { v.controls = true; b.classList.add("hidden"); v.play(); });
+  v.addEventListener("play", () => document.querySelectorAll(".phone video").forEach((o) => { if (o !== v) o.pause(); }));
+});
 
 render();
 stockEnVivo().catch((e) => console.warn("No se pudo leer el stock en vivo:", e.message));
