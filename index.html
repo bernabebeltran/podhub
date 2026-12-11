@@ -124,6 +124,9 @@ section{padding:44px 0;scroll-margin-top:64px}
 .fl.out{opacity:1;text-decoration:none;cursor:not-allowed;color:var(--muted);background:#0d0d13}
 .fl.out s{opacity:.55}
 .fl .ag{margin-left:6px;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#fff;background:#f43f5e;padding:1px 6px;border-radius:6px;vertical-align:1px}
+.fl .ag.pronto{background:#f59e0b;color:#0D1117}
+.avisame{display:block;margin-top:10px;font-size:13px;color:#fbbf24;text-decoration:none}
+.avisame u{color:var(--text,#fff);font-weight:700}
 .card.promo{border-color:#14B8A6;box-shadow:0 0 0 1px #14B8A6 inset}
 .pic .duo{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;gap:4%;padding:46px 18px 14px}
 .pic .duo img{position:static;width:46%;height:100%;padding:0;object-fit:contain}
@@ -428,6 +431,9 @@ const CONFIG = {
   // Stock en vivo: lee de la app de ventas qué gustos hay (solo nombre, precio y si hay o no).
   // Si no responde, se muestra la lista de abajo tal cual.
   stock: { url: "https://vuqwvxhagxscnuvxviup.supabase.co", clave: "sb_publishable_E_7fMnqdBfq_wn_rEv4ssg_vjPuU7ss" },
+  // Día en que llega la reposición (año-mes-día). Los agotados muestran "Llega en N días".
+  // Si queda vacío o la fecha ya pasó, muestran solo "Agotado".
+  llega: "2026-12-17",
 };
 
 /* PRODUCTOS
@@ -496,6 +502,13 @@ const PRODUCTOS = [
 ];
 
 /* ========== a partir de acá no hace falta tocar ========== */
+const llegaDias = () => {
+  if (!CONFIG.llega) return null;
+  const hoy = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Argentina/Buenos_Aires" })); hoy.setHours(0, 0, 0, 0);
+  const d = Math.round((new Date(CONFIG.llega + "T00:00:00") - hoy) / 864e5);
+  return d >= 0 ? d : null;
+};
+const llegaTxt = () => { const d = llegaDias(); return d == null ? "" : d === 0 ? "Llega hoy" : d === 1 ? "Llega mañana" : `Llega en ${d} días`; };
 const waLink = (msg) => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -570,7 +583,7 @@ function carrusel() {
     return `<button class="slide${p.promo ? " promo" : ""}${disp.length ? "" : " soldout"}" data-i="${i}" aria-label="Ver ${esc(p.marca + " " + p.modelo)}">
       <div class="sp${p.img2 ? " duo" : ""}">${img}${p.promo ? '<span class="tag">PROMO</span>' : ""}</div>
       <div class="si"><div class="sm">${esc(p.marca)}</div><div class="sn">${esc(p.modelo)}</div>
-        <div class="spr">${disp.length ? (p.precio ? esc(p.precio) : "Consultar") : "Sin stock"}${disp.length && p.antes ? `<span class="old">${esc(p.antes)}</span>` : ""}</div>
+        <div class="spr">${disp.length ? (p.precio ? esc(p.precio) : "Consultar") : (llegaTxt() || "Sin stock")}${disp.length && p.antes ? `<span class="old">${esc(p.antes)}</span>` : ""}</div>
         <div class="sf">${muestra.map((s) => `<span>${esc(s)}</span>`).join("")}${disp.length > muestra.length ? `<span>+${disp.length - muestra.length} más</span>` : ""}</div>
         <div class="sv">${p.sabores.length > 1 ? `Ver los ${disp.length} sabores ›` : "Ver ›"}</div></div></button>`;
   }).join("");
@@ -607,19 +620,21 @@ function render() {
       const sabores = ordenSabores(p).map((s) => {
         const out = agotado(s);
         const name = limpio(s);
-        return out ? `<button class="fl out" disabled aria-pressed="false" data-f="${esc(name)}"><s>${esc(name)}</s><span class="ag">Agotado</span></button>`
+        return out ? `<button class="fl out" disabled aria-pressed="false" data-f="${esc(name)}"><s>${esc(name)}</s><span class="ag${llegaTxt() ? " pronto" : ""}">${llegaTxt() || "Agotado"}</span></button>`
           : `<button class="fl" aria-pressed="false" data-f="${esc(name)}">${esc(name)}</button>`;
       }).join("");
       const disp = p.sabores.filter((s) => !/\(agotado\)/i.test(s)).length;
-      const tag = disp === 0 ? "Sin stock" : disp > 1 ? `${disp} sabores` : "";
+      const tag = disp === 0 ? (llegaTxt() || "Sin stock") : disp > 1 ? `${disp} sabores` : "";
+      const faltan = p.sabores.filter(agotado).map(limpio);
+      const aviso = faltan.length && llegaTxt() ? `<a class="avisame" target="_blank" rel="noopener" href="${waLink(`Hola Pod Hub! Avisame cuando llegue: ${p.marca} ${p.modelo}${p.sabores.length > 1 ? " (" + faltan.join(", ") + ")" : ""}`)}">${disp === 0 ? "Vuelve" : "Los agotados vuelven"} ${llegaTxt().replace("Llega ", "")} · <u>Avisame</u></a>` : "";
       return `<article class="card${disp === 0 ? " soldout" : ""}${p.promo ? " promo" : ""}" data-i="${i}" data-m="${esc(p.marca)}" id="m${i}">
         <div class="pic">${p.img2 ? `<div class="duo"><img class="fade" src="${esc(p.img)}" alt="Batería" loading="lazy"><img class="fade" src="${esc(p.img2)}" alt="Cartucho" loading="lazy"></div><span class="plus">+</span>` : p.img ? `<img class="fade" src="${esc(p.img)}" alt="${esc(p.marca + " " + p.modelo)}" loading="lazy">` : podSVG(p.color, i)}
           <span class="badge">${esc(p.puffs)}</span>${tag ? `<span class="badge alt">${tag}</span>` : ""}</div>
         <div class="body">
           <div><div class="brandname">${esc(p.marca)}</div><div class="name">${esc(p.modelo)}</div></div>
           <div class="feats">${p.feats.map((f) => `<span class="feat">${esc(f)}</span>`).join("")}</div>
-          <div><div class="flab">${esc(p.flab || "Sabores · elegí uno o varios")}</div><div class="flavors">${sabores}</div></div>
-          <div class="price"><div><small>Precio</small><b>${disp === 0 ? "Sin stock" : p.precio ? esc(p.precio) : "Consultar"}${disp && p.antes ? `<span class="old">${esc(p.antes)}</span>` : ""}</b></div>
+          <div><div class="flab">${esc(p.flab || "Sabores · elegí uno o varios")}</div><div class="flavors">${sabores}</div>${aviso}</div>
+          <div class="price"><div><small>Precio</small><b>${disp === 0 ? (llegaTxt() || "Sin stock") : p.precio ? esc(p.precio) : "Consultar"}${disp && p.antes ? `<span class="old">${esc(p.antes)}</span>` : ""}</b></div>
             <a class="btn btn-wa btn-sm buy" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24"><use href="#wa"/></svg>${disp === 0 ? "Avisarme" : p.precio ? "Pedir" : "Consultar"}</a></div>
         </div></article>`;
     }).join("");
