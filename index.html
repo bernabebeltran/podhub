@@ -503,7 +503,18 @@ const CONFIG = {
   stock: { url: "https://vuqwvxhagxscnuvxviup.supabase.co", clave: "sb_publishable_E_7fMnqdBfq_wn_rEv4ssg_vjPuU7ss" },
   // Día en que llega la reposición (año-mes-día). Los agotados muestran "Llega en N días".
   // Si queda vacío o la fecha ya pasó, muestran solo "Agotado".
-  llega: "2026-12-17",
+  llega: "2026-12-23",
+  // Qué gustos vienen en esa reposición, como están en la app ("Marca|Modelo": [gustos]).
+  // Solo esos muestran "Llega en N días"; el resto de los agotados dice "Agotado". Vacío = todos.
+  llegan: {
+    "Ignite|V-Mix 40K": ["Blueberry / Strawberry", "Raspberry Ice / Watermelon Ice", "Strawberry Lemon Ice / Grape Ice", "Kiwi Passion Guava Ice / Strawberry Ice"],
+    "Ignite|Ice 40K": ["Strawberry Kiwi"],
+    "Elf Bar|Ice King 40K": ["Sour Apple Ice", "Green Apple", "Baja Splash"],
+    "EBCreate|BC Pro 40K": ["Black Mint", "Sour Fcking Fab", "Blue Razz Ice", "Strawberry Kiwi", "Pink Lemonade", "Grape Twist", "Golden Berry", "Aurora Berries", "Strawberry Raspberry Frost", "Pineapple Pomelo", "Sour Apple Ice", "Strawberry Blend"],
+    "Life Pod|The One 40K": ["Blueberry Halls", "Grape Ice", "Miami Mint", "Monster Drink"],
+    "Life Pod|Eco III Cartucho": ["Green Apple Ice", "Watermelon Lemon", "Green Grape Ice", "Strawberry Kiwi", "Mango Ice", "Mango Melon", "Passion Fruit Ice", "Cherry Bubblegum", "Strawberry Bubblegum", "Watermelon Bubblegum"],
+    "Life Pod|Eco III Batería": [""],
+  },
 };
 
 /* PRODUCTOS
@@ -517,17 +528,17 @@ const PRODUCTOS = [
     marca: "PROMO", modelo: "ECO III · BATERÍA + CARTUCHO", app: ["Life Pod", "Eco III Cartucho"], requiere: ["Life Pod", "Eco III Batería", ""], promo: true, antes: "$35.000",
     puffs: "Combo", flab: "Elegí el gusto del cartucho", feats: ["1 batería + 1 cartucho", "Ahorrás $2.000"], color: ["#14b8a6", "#5eead4"], precio: "$33.000",
     img: "img/lifepod-eco3-bateria.webp", img2: "img/lifepod-eco3-cartucho.webp",
-    sabores: ["Green Apple Ice", "Green Grape Ice", "Mango Ice", "Mango Melon", "Miami Mint", "Passion Fruit Ice", "Strawberry Bubblegum", "Strawberry Kiwi", "Triple Berry Halls", "Watermelon Bubblegum"],
+    sabores: ["Cherry Bubblegum (agotado)", "Green Apple Ice", "Green Grape Ice", "Mango Ice", "Mango Melon", "Miami Mint", "Passion Fruit Ice", "Strawberry Bubblegum", "Strawberry Kiwi", "Triple Berry Halls", "Watermelon Bubblegum", "Watermelon Lemon (agotado)"],
   },
   {
     marca: "ELF BAR", modelo: "ICE KING 40K", app: ["Elf Bar", "Ice King 40K"], puffs: "40.000 puffs",
     feats: ["Nivel de hielo regulable", "Pantalla", "Recargable"], color: ["#a855f7", "#22d3ee"], precio: "$27.000", img: "img/elfbar-ice-king.webp",
-    sabores: ["Baja Splash", "Blue Razz Ice", "Bubbaloo Tutti Frutti", "Cranberry Pineapple Juice", "Peach", "Sour Apple Ice", "Strawberry Ice", "Strawberry Watermelon", "Watermelon Ice"],
+    sabores: ["Baja Splash", "Blue Razz Ice", "Green Apple (agotado)", "Bubbaloo Tutti Frutti", "Cranberry Pineapple Juice", "Peach", "Sour Apple Ice", "Strawberry Ice", "Strawberry Watermelon", "Watermelon Ice"],
   },
   {
     marca: "IGNITE", modelo: "V-MIX 40K", app: ["Ignite", "V-Mix 40K"], puffs: "40.000 puffs",
     feats: ["2 sabores en 1", "Recargable"], color: ["#f43f5e", "#22d3ee"], precio: "$27.000", img: "img/ignite-vmix.webp",
-    sabores: ["Banana Cherry / Grape Ice", "Blueberry / Strawberry", "Cherry / Grape", "Raspberry Ice / Watermelon Ice", "Strawberry Kiwi Ice / Grape Kiwi Ice", "Strawberry Lemon Ice / Grape Ice", "Triple Berry Ice / Grape Ice", "Watermelon Ice / Grape Ice"],
+    sabores: ["Banana Cherry / Grape Ice", "Blueberry / Strawberry", "Cherry / Grape", "Kiwi Passion Guava Ice / Strawberry Ice", "Raspberry Ice / Watermelon Ice", "Strawberry Kiwi Ice / Grape Kiwi Ice", "Strawberry Lemon Ice / Grape Ice", "Triple Berry Ice / Grape Ice", "Watermelon Ice / Grape Ice"],
   },
   {
     marca: "IGNITE", modelo: "ICE 40K", app: ["Ignite", "Ice 40K"], puffs: "40.000 puffs",
@@ -537,17 +548,17 @@ const PRODUCTOS = [
   {
     marca: "EBCREATE", modelo: "BC PRO 40K", app: ["EBCreate", "BC Pro 40K"], puffs: "40.000 puffs",
     feats: ["Pantalla", "Modo turbo", "Recargable"], color: ["#f43f5e", "#a855f7"], precio: "$18.000", img: "img/ebcreate-bc-pro.webp",
-    sabores: ["Aurora Berries", "Black Mint", "Blue Razz Ice", "Golden Berry", "Grape Twist", "Pink Lemonade", "Sour Fcking Fab", "Strawberry Kiwi", "Strawberry Raspberry Frost", "Triple Berry", "Watermelon Ice", "Watermelon Peach Frost"],
+    sabores: ["Aurora Berries", "Black Mint", "Blue Razz Ice", "Golden Berry", "Grape Twist", "Pineapple Pomelo (agotado)", "Pink Lemonade", "Sour Apple Ice (agotado)", "Sour Fcking Fab", "Strawberry Blend (agotado)", "Strawberry Kiwi", "Strawberry Raspberry Frost", "Triple Berry", "Watermelon Ice", "Watermelon Peach Frost"],
   },
   {
     marca: "LIFE POD", modelo: "THE ONE 40K · CARBON BLACK", app: ["Life Pod", "The One 40K"], puffs: "40.000 puffs",
     feats: ["Control de ice y potencia", "Pantalla"], color: ["#1f2937", "#a855f7"], precio: "$25.000", img: "img/lifepod-the-one.webp",
-    sabores: ["Blackberry Halls", "Blue Razz Bubblegum", "Blueberry Halls", "Cherry Bubblegum", "Cherry Watermelon", "Grape Ice", "Love 66", "Triple Berry Halls", "Watermelon Bubblegum"],
+    sabores: ["Blackberry Halls", "Blue Razz Bubblegum", "Blueberry Halls", "Cherry Bubblegum", "Cherry Watermelon", "Grape Ice", "Love 66", "Miami Mint", "Monster Drink", "Triple Berry Halls", "Watermelon Bubblegum"],
   },
   {
     marca: "LIFE POD", modelo: "ECO III · CARTUCHOS", app: ["Life Pod", "Eco III Cartucho"], puffs: "Cartucho",
     feats: ["Para batería Eco III"], color: ["#14b8a6", "#a855f7"], precio: "$20.000", img: "img/lifepod-eco3-cartucho.webp",
-    sabores: ["Green Apple Ice", "Green Grape Ice", "Mango Ice", "Mango Melon", "Miami Mint", "Passion Fruit Ice", "Strawberry Bubblegum", "Strawberry Kiwi", "Triple Berry Halls", "Watermelon Bubblegum"],
+    sabores: ["Cherry Bubblegum (agotado)", "Green Apple Ice", "Green Grape Ice", "Mango Ice", "Mango Melon", "Miami Mint", "Passion Fruit Ice", "Strawberry Bubblegum", "Strawberry Kiwi", "Triple Berry Halls", "Watermelon Bubblegum", "Watermelon Lemon (agotado)"],
   },
   {
     marca: "LIFE POD", modelo: "ECO III · BATERÍA", app: ["Life Pod", "Eco III Batería", ""], puffs: "Batería",
@@ -572,6 +583,7 @@ const PRODUCTOS = [
 ];
 
 /* ========== a partir de acá no hace falta tocar ========== */
+const clave = (...x) => x.map((s) => String(s).toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "")).join("|");
 const llegaDias = () => {
   if (!CONFIG.llega) return null;
   const hoy = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Argentina/Buenos_Aires" })); hoy.setHours(0, 0, 0, 0);
@@ -579,6 +591,17 @@ const llegaDias = () => {
   return d >= 0 ? d : null;
 };
 const llegaTxt = () => { const d = llegaDias(); return d == null ? "" : d === 0 ? "Llega hoy" : d === 1 ? "Llega mañana" : `Llega en ${d} días`; };
+const LLEGAN = new Set(Object.entries(CONFIG.llegan || {}).flatMap(([m, gs]) => gs.map((g) => clave(...m.split("|"), g))));
+// "Llega en N días" solo para los gustos que vienen en la reposición
+const llegaDe = (p, sabor) => {
+  const t = llegaTxt();
+  if (!t || !LLEGAN.size) return t;
+  if (!p.app) return "";
+  // combo: si lo que falta es la batería y viene en la reposición, vuelven todos los gustos
+  if (p.requiere && LLEGAN.has(clave(...p.requiere))) return t;
+  return LLEGAN.has(clave(p.app[0], p.app[1], p.app.length > 2 ? p.app[2] : sabor)) ? t : "";
+};
+const llegaAlguno = (p, sabores) => sabores.some((s) => llegaDe(p, s)) ? llegaTxt() : "";
 const waLink = (msg) => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -611,7 +634,6 @@ const ordenSabores = (p) => [...p.sabores.filter((s) => !agotado(s)), ...p.sabor
 const elegidos = new Set();
 
 /* ---------- stock en vivo desde la app de ventas ---------- */
-const clave = (...x) => x.map((s) => String(s).toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "")).join("|");
 async function stockEnVivo() {
   const { url, clave: k } = CONFIG.stock || {};
   if (!url) return;
@@ -653,7 +675,7 @@ function carrusel() {
     return `<button class="slide${p.promo ? " promo" : ""}${disp.length ? "" : " soldout"}" data-i="${i}" aria-label="Ver ${esc(p.marca + " " + p.modelo)}">
       <div class="sp${p.img2 ? " duo" : ""}">${img}${p.promo ? '<span class="tag">PROMO</span>' : ""}</div>
       <div class="si"><div class="sm">${esc(p.marca)}</div><div class="sn">${esc(p.modelo)}</div>
-        <div class="spr">${disp.length ? (p.precio ? esc(p.precio) : "Consultar") : (llegaTxt() || "Sin stock")}${disp.length && p.antes ? `<span class="old">${esc(p.antes)}</span>` : ""}</div>
+        <div class="spr">${disp.length ? (p.precio ? esc(p.precio) : "Consultar") : (llegaAlguno(p, p.sabores.map(limpio)) || "Sin stock")}${disp.length && p.antes ? `<span class="old">${esc(p.antes)}</span>` : ""}</div>
         <div class="sf">${muestra.map((s) => `<span>${esc(s)}</span>`).join("")}${disp.length > muestra.length ? `<span>+${disp.length - muestra.length} más</span>` : ""}</div>
         <div class="sv">${p.sabores.length > 1 && disp.length ? `Ver los ${disp.length} sabores ›` : "Ver ›"}</div></div></button>`;
   }).join("");
@@ -690,13 +712,14 @@ function render() {
       const sabores = ordenSabores(p).map((s) => {
         const out = agotado(s);
         const name = limpio(s);
-        return out ? `<button class="fl out" disabled aria-pressed="false" data-f="${esc(name)}"><s>${esc(name)}</s><span class="ag${llegaTxt() ? " pronto" : ""}">${llegaTxt() || "Agotado"}</span></button>`
+        return out ? `<button class="fl out" disabled aria-pressed="false" data-f="${esc(name)}"><s>${esc(name)}</s><span class="ag${llegaDe(p, name) ? " pronto" : ""}">${llegaDe(p, name) || "Agotado"}</span></button>`
           : `<button class="fl" aria-pressed="false" data-f="${esc(name)}">${esc(name)}</button>`;
       }).join("");
       const disp = p.sabores.filter((s) => !/\(agotado\)/i.test(s)).length;
-      const tag = disp === 0 ? (llegaTxt() || "Sin stock") : disp > 1 ? `${disp} sabores` : "";
       const faltan = p.sabores.filter(agotado).map(limpio);
-      const aviso = faltan.length && llegaTxt() ? `<a class="avisame" target="_blank" rel="noopener" href="${waLink(`Hola Pod Hub! Avisame cuando llegue: ${p.marca} ${p.modelo}${p.sabores.length > 1 ? " (" + faltan.join(", ") + ")" : ""}`)}">${disp === 0 ? "Vuelve" : "Los agotados vuelven"} ${llegaTxt().replace("Llega ", "")} · <u>Avisame</u></a>` : "";
+      const vienen = faltan.filter((s) => llegaDe(p, s)), llega = vienen.length ? llegaTxt() : "";
+      const tag = disp === 0 ? (llega || "Sin stock") : disp > 1 ? `${disp} sabores` : "";
+      const aviso = llega ? `<a class="avisame" target="_blank" rel="noopener" href="${waLink(`Hola Pod Hub! Avisame cuando llegue: ${p.marca} ${p.modelo}${p.sabores.length > 1 ? " (" + vienen.join(", ") + ")" : ""}`)}">${disp === 0 ? "Vuelve" : vienen.length === faltan.length ? "Los agotados vuelven" : "Algunos agotados vuelven"} ${llega.replace("Llega ", "")} · <u>Avisame</u></a>` : "";
       return `<article class="card${disp === 0 ? " soldout" : ""}${p.promo ? " promo" : ""}" data-i="${i}" data-m="${esc(p.marca)}" id="m${i}">
         <div class="pic">${p.img2 ? `<div class="duo"><img class="fade" src="${esc(p.img)}" alt="Batería" loading="lazy"><img class="fade" src="${esc(p.img2)}" alt="Cartucho" loading="lazy"></div><span class="plus">+</span>` : p.img ? `<img class="fade" src="${esc(p.img)}" alt="${esc(p.marca + " " + p.modelo)}" loading="lazy">` : podSVG(p.color, i)}
           <span class="badge">${esc(p.puffs)}</span>${tag ? `<span class="badge alt">${tag}</span>` : ""}</div>
@@ -704,7 +727,7 @@ function render() {
           <div><div class="brandname">${esc(p.marca)}</div><div class="name">${esc(p.modelo)}</div></div>
           <div class="feats">${p.feats.map((f) => `<span class="feat">${esc(f)}</span>`).join("")}</div>
           <div><div class="flab">${esc(p.flab || "Sabores · elegí uno o varios")}</div><div class="flavors">${sabores}</div>${aviso}</div>
-          <div class="price"><div><small>Precio</small><b>${disp === 0 ? (llegaTxt() || "Sin stock") : p.precio ? esc(p.precio) : "Consultar"}${disp && p.antes ? `<span class="old">${esc(p.antes)}</span>` : ""}</b></div>
+          <div class="price"><div><small>Precio</small><b>${disp === 0 ? (llega || "Sin stock") : p.precio ? esc(p.precio) : "Consultar"}${disp && p.antes ? `<span class="old">${esc(p.antes)}</span>` : ""}</b></div>
             <a class="btn btn-wa btn-sm buy" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24"><use href="#wa"/></svg>${disp === 0 ? "Avisarme" : p.precio ? "Pedir" : "Consultar"}</a></div>
         </div></article>`;
     }).join("");
