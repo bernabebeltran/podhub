@@ -503,17 +503,10 @@ const CONFIG = {
   stock: { url: "https://vuqwvxhagxscnuvxviup.supabase.co", clave: "sb_publishable_E_7fMnqdBfq_wn_rEv4ssg_vjPuU7ss" },
   // Día en que llega la reposición (año-mes-día). Los agotados muestran "Llega en N días".
   // Si queda vacío o la fecha ya pasó, muestran solo "Agotado".
-  llega: "2026-12-23",
+  llega: "",
   // Qué gustos vienen en esa reposición, como están en la app ("Marca|Modelo": [gustos]).
   // Solo esos muestran "Llega en N días"; el resto de los agotados dice "Agotado". Vacío = todos.
   llegan: {
-    "Ignite|V-Mix 40K": ["Blueberry / Strawberry", "Raspberry Ice / Watermelon Ice", "Strawberry Lemon Ice / Grape Ice", "Kiwi Passion Guava Ice / Strawberry Ice"],
-    "Ignite|Ice 40K": ["Strawberry Kiwi"],
-    "Elf Bar|Ice King 40K": ["Sour Apple Ice", "Green Apple", "Baja Splash"],
-    "EBCreate|BC Pro 40K": ["Black Mint", "Sour Fcking Fab", "Blue Razz Ice", "Strawberry Kiwi", "Pink Lemonade", "Grape Twist", "Golden Berry", "Aurora Berries", "Strawberry Raspberry Frost", "Pineapple Pomelo", "Sour Apple Ice", "Strawberry Blend"],
-    "Life Pod|The One 40K": ["Blueberry Halls", "Grape Ice", "Miami Mint", "Monster Drink"],
-    "Life Pod|Eco III Cartucho": ["Green Apple Ice", "Watermelon Lemon", "Green Grape Ice", "Strawberry Kiwi", "Mango Ice", "Mango Melon", "Passion Fruit Ice", "Cherry Bubblegum", "Strawberry Bubblegum", "Watermelon Bubblegum"],
-    "Life Pod|Eco III Batería": [""],
   },
 };
 
@@ -525,40 +518,40 @@ const CONFIG = {
    - app: [marca, modelo] como está en la app de ventas: de ahí sale solo qué gustos están agotados y el precio */
 const PRODUCTOS = [
   {
-    marca: "PROMO", modelo: "ECO III · BATERÍA + CARTUCHO", app: ["Life Pod", "Eco III Cartucho"], requiere: ["Life Pod", "Eco III Batería", ""], promo: true, antes: "$38.000",
-    puffs: "Combo", flab: "Elegí el gusto del cartucho", feats: ["1 batería + 1 cartucho", "Ahorrás $2.000"], color: ["#14b8a6", "#5eead4"], precio: "$36.000",
+    marca: "PROMO", modelo: "ECO III · BATERÍA + CARTUCHO", app: ["Life Pod", "Eco III Cartucho"], requiere: ["Life Pod", "Eco III Batería", ""], promo: true, antes: "$40.000",
+    puffs: "Combo", flab: "Elegí el gusto del cartucho", feats: ["1 batería + 1 cartucho", "Ahorrás $4.000"], color: ["#14b8a6", "#5eead4"], precio: "$36.000",
     img: "img/lifepod-eco3-bateria.webp", img2: "img/lifepod-eco3-cartucho.webp",
-    sabores: ["Cherry Bubblegum (agotado)", "Green Apple Ice", "Green Grape Ice", "Mango Ice", "Mango Melon", "Miami Mint", "Passion Fruit Ice", "Strawberry Bubblegum", "Strawberry Kiwi", "Triple Berry Halls", "Watermelon Bubblegum", "Watermelon Lemon (agotado)"],
+    sabores: ["Cherry Bubblegum", "Green Apple Ice", "Green Grape Ice", "Mango Ice", "Mango Melon", "Miami Mint", "Passion Fruit Ice", "Strawberry Bubblegum", "Strawberry Kiwi", "Triple Berry Halls", "Watermelon Bubblegum", "Watermelon Lemon"],
   },
   {
     marca: "ELF BAR", modelo: "ICE KING 40K", app: ["Elf Bar", "Ice King 40K"], puffs: "40.000 puffs",
-    feats: ["Nivel de hielo regulable", "Pantalla", "Recargable"], color: ["#a855f7", "#22d3ee"], precio: "$27.000", img: "img/elfbar-ice-king.webp",
-    sabores: ["Baja Splash", "Blue Razz Ice", "Green Apple (agotado)", "Bubbaloo Tutti Frutti", "Cranberry Pineapple Juice", "Peach", "Sour Apple Ice", "Strawberry Ice", "Strawberry Watermelon", "Watermelon Ice"],
+    feats: ["Nivel de hielo regulable", "Pantalla", "Recargable"], color: ["#a855f7", "#22d3ee"], precio: "$29.000", img: "img/elfbar-ice-king.webp",
+    sabores: ["Baja Splash", "Blue Razz Ice (agotado)", "Green Apple", "Bubbaloo Tutti Frutti (agotado)", "Cranberry Pineapple Juice (agotado)", "Peach (agotado)", "Sour Apple Ice", "Strawberry Ice (agotado)", "Strawberry Watermelon (agotado)", "Watermelon Ice (agotado)"],
   },
   {
-    marca: "IGNITE", modelo: "V-MIX 40K", app: ["Ignite", "V-Mix 40K"], puffs: "40.000 puffs",
-    feats: ["2 sabores en 1", "Recargable"], color: ["#f43f5e", "#22d3ee"], precio: "$27.000", img: "img/ignite-vmix.webp",
-    sabores: ["Banana Cherry / Grape Ice", "Blueberry / Strawberry", "Cherry / Grape", "Kiwi Passion Guava Ice / Strawberry Ice", "Raspberry Ice / Watermelon Ice", "Strawberry Kiwi Ice / Grape Kiwi Ice", "Strawberry Lemon Ice / Grape Ice", "Triple Berry Ice / Grape Ice", "Watermelon Ice / Grape Ice"],
+    marca: "IGNITE", modelo: "V-MIX 40K", app: ["Ignite", "V-Mix 40K"], puffs: "40.000 puffs", precios: { "Kiwi Passion Guava Ice / Strawberry Ice": "$30.000" },
+    feats: ["2 sabores en 1", "Recargable"], color: ["#f43f5e", "#22d3ee"], precio: "$29.000", img: "img/ignite-vmix.webp",
+    sabores: ["Banana Cherry / Grape Ice (agotado)", "Blueberry / Strawberry", "Cherry / Grape (agotado)", "Kiwi Passion Guava Ice / Strawberry Ice", "Raspberry Ice / Watermelon Ice", "Strawberry Kiwi Ice / Grape Kiwi Ice (agotado)", "Strawberry Lemon Ice / Grape Ice", "Triple Berry Ice / Grape Ice (agotado)", "Watermelon Ice / Grape Ice (agotado)"],
   },
   {
     marca: "IGNITE", modelo: "ICE 40K", app: ["Ignite", "Ice 40K"], puffs: "40.000 puffs",
-    feats: ["Recargable"], color: ["#ef4444", "#f59e0b"], precio: "$26.000", img: "img/ignite-ice-40k.webp",
-    sabores: ["Blue Razz Lemon", "Sakura Grape", "Strawberry Ice", "Strawberry Kiwi", "Strawberry Watermelon", "Watermelon"],
+    feats: ["Recargable"], color: ["#ef4444", "#f59e0b"], precio: "$27.000", img: "img/ignite-ice-40k.webp",
+    sabores: ["Blue Razz Lemon (agotado)", "Sakura Grape (agotado)", "Strawberry Ice (agotado)", "Strawberry Kiwi", "Strawberry Watermelon", "Watermelon"],
   },
   {
     marca: "EBCREATE", modelo: "BC PRO 40K", app: ["EBCreate", "BC Pro 40K"], puffs: "40.000 puffs",
     feats: ["Pantalla", "Modo turbo", "Recargable"], color: ["#f43f5e", "#a855f7"], precio: "$18.000", img: "img/ebcreate-bc-pro.webp",
-    sabores: ["Aurora Berries", "Black Mint", "Blue Razz Ice", "Golden Berry", "Grape Twist", "Pineapple Pomelo (agotado)", "Pink Lemonade", "Sour Apple Ice (agotado)", "Sour Fcking Fab", "Strawberry Blend (agotado)", "Strawberry Kiwi", "Strawberry Raspberry Frost", "Triple Berry", "Watermelon Ice", "Watermelon Peach Frost"],
+    sabores: ["Aurora Berries", "Black Mint", "Blue Razz Ice", "Golden Berry", "Grape Twist", "Pineapple Pomelo", "Pink Lemonade", "Sour Apple Ice", "Sour Fcking Fab", "Strawberry Blend", "Strawberry Kiwi", "Strawberry Raspberry Frost", "Triple Berry", "Watermelon Ice (agotado)", "Watermelon Peach Frost (agotado)"],
   },
   {
     marca: "LIFE POD", modelo: "THE ONE 40K · CARBON BLACK", app: ["Life Pod", "The One 40K"], puffs: "40.000 puffs",
-    feats: ["Control de ice y potencia", "Pantalla"], color: ["#1f2937", "#a855f7"], precio: "$25.000", img: "img/lifepod-the-one.webp",
-    sabores: ["Blackberry Halls", "Blue Razz Bubblegum", "Blueberry Halls", "Cherry Bubblegum", "Cherry Watermelon", "Grape Ice", "Love 66", "Miami Mint", "Monster Drink", "Triple Berry Halls", "Watermelon Bubblegum"],
+    feats: ["Control de ice y potencia", "Pantalla"], color: ["#1f2937", "#a855f7"], precio: "$27.000", img: "img/lifepod-the-one.webp",
+    sabores: ["Blackberry Halls (agotado)", "Blue Razz Bubblegum (agotado)", "Blueberry Halls", "Cherry Bubblegum (agotado)", "Cherry Watermelon (agotado)", "Grape Ice", "Love 66 (agotado)", "Miami Mint", "Monster Drink", "Triple Berry Halls (agotado)", "Watermelon Bubblegum (agotado)"],
   },
   {
     marca: "LIFE POD", modelo: "ECO III · CARTUCHOS", app: ["Life Pod", "Eco III Cartucho"], puffs: "Cartucho",
-    feats: ["Para batería Eco III"], color: ["#14b8a6", "#a855f7"], precio: "$20.000", img: "img/lifepod-eco3-cartucho.webp",
-    sabores: ["Cherry Bubblegum (agotado)", "Green Apple Ice", "Green Grape Ice", "Mango Ice", "Mango Melon", "Miami Mint", "Passion Fruit Ice", "Strawberry Bubblegum", "Strawberry Kiwi", "Triple Berry Halls", "Watermelon Bubblegum", "Watermelon Lemon (agotado)"],
+    feats: ["Para batería Eco III"], color: ["#14b8a6", "#a855f7"], precio: "$22.000", img: "img/lifepod-eco3-cartucho.webp",
+    sabores: ["Cherry Bubblegum", "Green Apple Ice", "Green Grape Ice", "Mango Ice", "Mango Melon", "Miami Mint", "Passion Fruit Ice", "Strawberry Bubblegum", "Strawberry Kiwi", "Triple Berry Halls", "Watermelon Bubblegum", "Watermelon Lemon"],
   },
   {
     marca: "LIFE POD", modelo: "ECO III · BATERÍA", app: ["Life Pod", "Eco III Batería", ""], puffs: "Batería",
@@ -568,16 +561,16 @@ const PRODUCTOS = [
   {
     marca: "BLACK SHEEP", modelo: "CYBER TANK PRO 55K", app: ["Black Sheep", "CTP 55K"], puffs: "55.000 puffs",
     feats: ["Doble mesh", "Pantalla", "Recargable"], color: ["#22d3ee", "#f43f5e"], precio: "$26.000", img: "img/black-sheep-ctp.webp",
-    sabores: ["Aloe Grape", "Blue Razz Ice", "Blueberry Watermelon", "Miami Mint", "Mixed Berry", "White Grape Ice"],
+    sabores: ["Aloe Grape (agotado)", "Blue Razz Ice (agotado)", "Blueberry Watermelon (agotado)", "Miami Mint (agotado)", "Mixed Berry (agotado)", "White Grape Ice (agotado)"],
   },
   {
     marca: "ELF BAR", modelo: "BC 15K", app: ["Elf Bar", "BC 15K"], puffs: "15.000 puffs",
     feats: ["Indicador de batería", "Recargable"], color: ["#f472b6", "#a855f7"], precio: "$15.000", img: "img/elfbar-bc15000.webp",
-    sabores: ["Blue Razz Ice"],
+    sabores: ["Blue Razz Ice (agotado)"],
   },
   {
     marca: "NIKBAR", modelo: "10.000 PUFFS", app: ["Nikbar", "10.000 puffs"], puffs: "10.000 puffs",
-    feats: ["Recargable"], color: ["#22d3ee", "#22c55e"], precio: "$15.000", img: "img/nikbar-10000.webp",
+    feats: ["Recargable"], color: ["#22d3ee", "#22c55e"], precio: "$17.000", img: "img/nikbar-10000.webp",
     sabores: ["Blueberry Ice", "Strawberry Ice", "Strawberry Kiwi", "Watermelon Ice"],
   },
 ];
@@ -642,12 +635,16 @@ async function stockEnVivo() {
   if (!r.ok) throw new Error("stock " + r.status);
   const filas = await r.json();
   if (!Array.isArray(filas) || !filas.length) return;
-  const hay = new Map(), precioModelo = new Map();
+  const hay = new Map(), precioModelo = new Map(), precioGusto = new Map(), veces = new Map();
   for (const f of filas) {
     const k1 = clave(f.marca, f.modelo, f.sabor);
     hay.set(k1, hay.get(k1) || f.hay);
     const km = clave(f.marca, f.modelo), pr = Number(f.precio) || 0;
-    if (f.hay && pr > (precioModelo.get(km) || 0)) precioModelo.set(km, pr);
+    if (!f.hay || !pr) continue;
+    precioGusto.set(k1, pr);
+    // el precio del modelo es el que tiene la mayoría de sus gustos; los que valen distinto lo muestran al lado
+    const n = (veces.get(km + pr) || 0) + 1; veces.set(km + pr, n);
+    if (n > (veces.get(km + precioModelo.get(km)) || 0)) precioModelo.set(km, pr);
   }
   const hayDe = (app, sabor) => hay.get(clave(app[0], app[1], app.length > 2 ? app[2] : sabor));
   for (const p of PRODUCTOS) {
@@ -659,7 +656,10 @@ async function stockEnVivo() {
       return limpio(s) + (h && req !== false ? "" : " (agotado)");
     });
     const pr = precioModelo.get(clave(p.app[0], p.app[1]));
-    if (pr && !p.promo) p.precio = aPrecio(pr);
+    if (pr && !p.promo) {
+      p.precio = aPrecio(pr); p.precios = {};
+      for (const s of p.sabores) { const g = precioGusto.get(clave(p.app[0], p.app[1], limpio(s))); if (g && g !== pr) p.precios[limpio(s)] = aPrecio(g); }
+    }
   }
   render();
 }
@@ -713,7 +713,7 @@ function render() {
         const out = agotado(s);
         const name = limpio(s);
         return out ? `<button class="fl out" disabled aria-pressed="false" data-f="${esc(name)}"><s>${esc(name)}</s><span class="ag${llegaDe(p, name) ? " pronto" : ""}">${llegaDe(p, name) || "Agotado"}</span></button>`
-          : `<button class="fl" aria-pressed="false" data-f="${esc(name)}">${esc(name)}</button>`;
+          : `<button class="fl" aria-pressed="false" data-f="${esc(name)}">${esc(name)}${p.precios?.[name] ? ` · <b>${esc(p.precios[name])}</b>` : ""}</button>`;
       }).join("");
       const disp = p.sabores.filter((s) => !/\(agotado\)/i.test(s)).length;
       const faltan = p.sabores.filter(agotado).map(limpio);
@@ -754,14 +754,14 @@ function seleccion() {
 // devuelve el subtotal solo si todos los productos elegidos tienen precio
 function subtotal(sel) {
   if (sel.some(({ p }) => !p.precio)) return 0;
-  return sel.reduce((t, { p, sabores }) => t + aNumero(p.precio) * sabores.length, 0);
+  return sel.reduce((t, { p, sabores }) => t + sabores.reduce((n, s) => n + aNumero(p.precios?.[s] || p.precio), 0), 0);
 }
 
 function mensajePedido(sel, extra) {
   const total = subtotal(sel);
   return [
     "Hola Pod Hub! Quiero hacer este pedido:",
-    ...sel.map(({ p, sabores }) => `- ${p.marca} ${p.modelo}: ${sabores.join(", ")}${p.precio ? ` (${p.precio} c/u)` : ""}`),
+    ...sel.map(({ p, sabores }) => `- ${p.marca} ${p.modelo}: ${sabores.map((s) => s + (p.precios?.[s] ? ` (${p.precios[s]})` : "")).join(", ")}${p.precio && sabores.some((s) => !p.precios?.[s]) ? ` (${p.precio} c/u)` : ""}`),
     total ? `Subtotal: ${aPrecio(total)}` : "",
     extra,
     "¿Lo tienen disponible?",
